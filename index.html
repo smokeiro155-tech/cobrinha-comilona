@@ -126,7 +126,7 @@ const ARENA=['Arena azul','Gramado','Praia','Neve','Espaço','Floresta','Fundo d
 /* ---------- progresso ---------- */
 let sv={est:0,mis:null,sala:'',lv:0,best:0,col:6,nome:'',hat:0,snd:true};
 try{Object.assign(sv,JSON.parse(localStorage.getItem('cobrinha')||'{}'))}catch(e){}
-sv.gir=false; // sempre abre em pé; o botão de girar vale só até fechar
+sv.gir=sv.deit!==false&&matchMedia('(pointer:coarse)').matches; // no celular abre deitado; o botão de girar guarda a escolha
 const save=()=>{try{localStorage.setItem('cobrinha',JSON.stringify(sv))}catch(e){}};
 
 /* ---------- desenho ---------- */
@@ -495,7 +495,7 @@ $('jun').onclick=()=>{wake();$('nome').blur();$('menu').hidden=true;$('sala').hi
 $('cri').onclick=()=>entrar([...crypto.getRandomValues(new Uint8Array(6))].map(v=>LET[v%31]).join(''));
 $('ent').onclick=()=>{const c=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('cod').blur();if(codOk(c))entrar(c);else $('smsg').textContent='O código tem 6 letras ou números. Confira e tente de novo.'};
 $('cod').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')$('ent').onclick()};$('tro').onclick=()=>{sair();sv.sala='';save();salaUI()};
-let av='',avT=0;$('mapa').onclick=()=>{wake();sv.lv=(sv.lv+1)%WORLDS.length;sv.fix=1;world(sv.lv);save();av=ARENA[sv.lv];avT=time+1.8;sfx('power')};
+let av='',avT=0;const vire=()=>{if(rot){av='Vire o celular';avT=time+3.5}else if(av=='Vire o celular')avT=0};$('mapa').onclick=()=>{wake();sv.lv=(sv.lv+1)%WORLDS.length;sv.fix=1;world(sv.lv);save();av=ARENA[sv.lv];avT=time+1.8;sfx('power')};
 $('pau').onclick=()=>show('pause');$('home').onclick=()=>{if(!sv.fix)sv.lv++;save();load(sv.lv);menuBtns();parts=[];show('menu')};$('again').onclick=start;$('home2').onclick=()=>$('home').onclick();$('resume').onclick=()=>{wake();show('play');hud()};
 const snd=()=>{$('snd').classList.toggle('off',!sv.snd);$('snd').setAttribute('aria-pressed',sv.snd);if(mg)mg.gain.value=sv.snd?.6:0};
 $('snd').onclick=()=>{sv.snd=!sv.snd;wake();snd();save()};
@@ -507,7 +507,7 @@ addEventListener('keydown',e=>{keys[e.key]=1;if(e.key.startsWith('Arrow'))e.prev
 addEventListener('keyup',e=>{delete keys[e.key]});addEventListener('blur',()=>keys={});
 addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(!e.target.closest?.('#cols,#hats,#plac'))e.preventDefault()},{passive:false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st=='play')show('pause');ac?.suspend?.()}else if(ac)wake()});
-addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,300));const ro=new ResizeObserver(size);ro.observe(document.documentElement);$('gir').onclick=()=>{sv.gir=!sv.gir;save();size()};
+addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,300));const ro=new ResizeObserver(size);ro.observe(document.documentElement);$('gir').onclick=()=>{sv.gir=!sv.gir;sv.deit=sv.gir;save();size();vire()};
 const rb=$('run'),rs=v=>e=>{e.preventDefault();run=v;rb.classList.toggle('dn',!!v)};rb.onpointerdown=e=>{wake();try{rb.setPointerCapture(e.pointerId)}catch(x){}rs(1)(e)};rb.onpointerup=rb.onpointercancel=rb.onlostpointercapture=rs(0);
 // tela cheia: entra sozinha ao tocar em jogar no celular; o botão liga e desliga
 const el=document.documentElement,reqFs=el.requestFullscreen||el.webkitRequestFullscreen,canFs=!!reqFs&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??false),isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -518,7 +518,7 @@ for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 $('play').addEventListener('click',()=>{if(canFs&&!isFs()&&matchMedia('(pointer:coarse)').matches)goFs()});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,eaten,len:me?.tl||16}));
-const boot=d=>{size();menuBtns();snd();const on=d&&(d.st=='play'||d.st=='pause');load(sv.lv,on?d:null);show(on?'pause':'menu');requestAnimationFrame(loop);if(banco&&codOk(sv.sala))entrar(sv.sala)};
+const boot=d=>{size();menuBtns();snd();const on=d&&(d.st=='play'||d.st=='pause');load(sv.lv,on?d:null);show(on?'pause':'menu');vire();requestAnimationFrame(loop);if(banco&&codOk(sv.sala))entrar(sv.sala)};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
