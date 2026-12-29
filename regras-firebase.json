@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "salas": {
+      "$sala": {
+        ".read": "$sala.matches(/^[A-HJKMNP-Z2-9]{6}$/)",
+        "p": {
+          "$jogador": {
+            ".write": "$sala.matches(/^[A-HJKMNP-Z2-9]{6}$/) && $jogador.matches(/^p[a-z0-9]{9}$/)",
+            ".validate": "newData.isString() && newData.val().length < 8000"
+          }
+        },
+        "r": {
+          "$nome": {
+            ".write": "$sala.matches(/^[A-HJKMNP-Z2-9]{6}$/) && $nome.matches(/^[a-z0-9]{1,10}$/) && newData.exists() && (!data.exists() || newData.child('b').val() > data.child('b').val())",
+            ".validate": "newData.hasChildren(['n', 'c', 'b'])",
+            "n": { ".validate": "newData.isString() && newData.val().length <= 10" },
+            "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100" },
+            "b": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 10000000" },
+            "$outro": { ".validate": false }
+          }
+        },
+        "$outro": { ".validate": false }
+      }
+    }
+  }
+}
