@@ -48,3 +48,4 @@ input{font:800 20px 'Baloo 2',sans-serif;height:50px;border:3px solid var(--ink)
 p{margin:0;text-align:center}p:empty{display:none}
 @media(min-aspect-ratio:1/1) and (max-height:560px){#menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);align-items:center}#menu::before,#menu::after{content:none}h1{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.pod.ok{animation:none}}
+claude-share{--claude-color:#2a1548;--claude-background:#ece4ff;--claude-radius:22px;--claude-height:44px}
