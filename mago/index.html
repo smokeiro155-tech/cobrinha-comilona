@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Toque Mágico</title>
+<meta name="claude:search" content="Jogo em português para celular em que um maguinho estoura balões. Monstrinhos descem pendurados em balões com letras, números, desenhos simples, palavras ou continhas, e o jogador desenha com o dedo o que está no balão antes que cheguem ao chão. Tem chefão dragão, poderes de gelo e trovão, seis magos e partida ao vivo de vários celulares com placar. Parecido com jogos de desenhar símbolos mágicos.">
+<meta name="description" content="Desenhe a letra do balão com o dedo e estoure antes que o monstrinho chegue ao chão.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1d8f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<canvas id="cv" aria-label="Campo do jogo: desenhe aqui com o dedo"></canvas>
+<div id="hud" hidden>
+ <div class="lin"><b id="pontos">0</b><span id="vidas" role="img"></span><span id="tempo"></span><button id="pausa" class="red" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+ <div id="turma"></div>
+ <button id="gelo" class="pod" aria-label="Poder de gelo"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3M3.6 11l4-1-1-4M20.4 13l-4 1 1 4M3.6 13l4 1-1 4M20.4 11l-4-1 1-4"/></svg></button>
+ <button id="raio" class="pod" aria-label="Poder do trovão"><svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L9.5 22 19 10h-6.5z" fill="currentColor"/></svg></button>
+</div>
+<main id="menu" class="tela">
+ <h1>Toque<br>Mágico</h1>
+ <section>
+  <div id="magos" role="radiogroup" aria-label="Escolha seu mago"></div>
+  <div id="modos" role="radiogroup" aria-label="O que vai nos balões"></div>
+  <div id="vels" role="radiogroup" aria-label="Velocidade"></div>
+  <button id="jogar" class="ouro">Jogar</button>
+  <button id="junto" class="roxo">Jogar junto<small id="on"></small></button>
+  <div class="pe"><button id="bsom"></button><button id="bvoz"></button><claude-share></claude-share></div>
+ </section>
+</main>
+<main id="sala" class="tela" hidden>
+ <h2>Jogar junto</h2>
+ <section>
+  <label for="nome">Seu nome</label><input id="nome" maxlength="10" autocomplete="off" placeholder="Digite aqui">
+  <div id="lista" aria-live="polite"></div>
+  <p id="dica"></p>
+  <button id="comecar" class="ouro">Começar para todos</button><button id="voltar">Voltar</button>
+ </section>
+</main>
+<main id="fim" class="tela" hidden>
+ <h2 id="ft"></h2>
+ <section><div id="placar"></div><p id="fx"></p><button id="denovo" class="ouro">Jogar de novo</button><button id="inicio">Início</button></section>
+</main>
+<main id="pare" class="tela" hidden><h2>Pausa</h2><section><button id="segue" class="ouro">Continuar</button><button id="sair">Sair</button></section></main>
+<script src="letras.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="rede.js"></script><script src="jogo.js"></script>
+</body></html>

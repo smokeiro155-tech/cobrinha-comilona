@@ -1,0 +1,50 @@
+@font-face{font-family:'Baloo 2';font-weight:700;src:url(baloo-2-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(baloo-2-latin-800-normal.woff2) format('woff2')}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--ink:#2a1548;--sol:#ffd23c;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#3b1d8f;color:var(--ink);font:700 17px/1.2 'Baloo 2','Trebuchet MS',sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+svg{display:block;fill:currentColor}
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(var(--t) + 8px) calc(var(--r) + 12px) 0 calc(var(--l) + 12px)}
+#hud button{pointer-events:auto}
+.lin{display:flex;align-items:center;gap:10px;color:#fff}
+#pontos{font:400 26px/1 Chango,'Baloo 2',sans-serif;flex:1;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#vidas{display:flex;gap:2px}#vidas svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2.2;fill:#ff3d63}#vidas svg.f{fill:#0004}
+#tempo{font-weight:800;font-size:18px;background:var(--ink);border-radius:20px;padding:3px 12px;white-space:nowrap}
+.red{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}.red svg{width:20px}
+#turma{display:flex;gap:6px;margin-top:6px}
+#turma div{display:flex;align-items:center;gap:4px;background:#ffffffd9;border-radius:22px;padding:2px 10px 2px 2px;font-size:14px;flex:0 1 auto;white-space:nowrap}
+#turma div.eu{background:var(--sol)}#turma canvas{width:32px;height:32px;flex:none}#turma b{font-size:16px}#turma span{overflow:hidden;text-overflow:ellipsis}
+.pod{position:absolute;bottom:calc(var(--b) + 14px);width:68px;height:68px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;color:#fff;--c:#1fb5e8;--p:0;background:conic-gradient(var(--c) calc(var(--p)*1%),#3d3358 0)}
+.pod svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pod:not(.ok){opacity:.72}.pod.ok{animation:pula .7s infinite alternate;box-shadow:0 0 0 5px #fff,0 0 26px 8px var(--c)}
+#gelo{left:calc(var(--l) + 14px)}#raio{right:calc(var(--r) + 14px);--c:#ff9d00}
+@keyframes pula{to{transform:scale(1.08)}}
+.tela{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(var(--t) + 14px) calc(var(--r) + 16px) calc(var(--b) + 16px) calc(var(--l) + 16px)}
+.tela::before,.tela::after{content:'';flex:1 0 0}
+h1,h2{font:400 clamp(44px,14vw,66px)/.95 Chango,'Baloo 2',sans-serif;margin:0;text-align:center;color:var(--sol);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+h2{font-size:clamp(32px,10vw,46px)}
+section{width:min(430px,100%);display:grid;gap:10px;background:#fffdf4;border:4px solid var(--ink);border-radius:28px;padding:14px;box-shadow:0 8px 0 var(--ink)}
+section>button{min-height:52px;border-radius:26px;background:#ece4ff;font-size:19px;font-weight:800;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+section>button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+section>.ouro{background:var(--sol);font-size:25px;min-height:60px}section>.roxo{background:#7a4dff;color:#fff}
+small{display:block;font-size:14px;font-weight:700;line-height:1.1}small:empty{display:none}
+#magos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#magos button{background:#efe8ff;border-radius:14px;aspect-ratio:.82;overflow:hidden;border:3px solid transparent}#magos canvas{width:100%;height:100%;display:block}
+#magos [aria-checked=true]{background:#ffe48a;border-color:var(--ink)}
+#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#modos button{min-height:62px;border-radius:16px;background:#e3f6ff;border:3px solid transparent;line-height:1.05;padding:4px 2px;font-size:16px;font-weight:800}
+#modos button b{display:block;font-size:21px;letter-spacing:.04em;color:#7a2fd0}#modos button svg{height:24px;margin:0 auto 1px;fill:none;stroke:#7a2fd0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#modos [aria-checked=true],#vels [aria-checked=true]{background:#7a2fd0;color:#fff;border-color:var(--ink)}#modos [aria-checked=true] b{color:var(--sol)}#modos [aria-checked=true] svg{stroke:var(--sol)}
+#vels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#vels button{min-height:44px;border-radius:22px;background:#ece4ff;border:3px solid transparent}
+.pe{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:15px}.pe button{min-height:44px;padding:0 14px;border-radius:22px;background:#ece4ff}
+input{font:800 20px 'Baloo 2',sans-serif;height:50px;border:3px solid var(--ink);border-radius:16px;padding:0 14px;width:100%;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+#lista,#placar{display:grid;gap:6px}
+#lista div,#placar div{display:flex;align-items:center;gap:10px;background:#efe8ff;border-radius:16px;padding:4px 12px 4px 6px;font-size:19px}
+#lista div.eu,#placar div.eu{background:#ffe48a}#lista canvas,#placar canvas{width:46px;height:46px;flex:none}#lista span,#placar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lista i,#placar i{font-style:normal;font-size:15px}#placar b{font-size:24px}
+p{margin:0;text-align:center}p:empty{display:none}
+@media(min-aspect-ratio:1/1) and (max-height:560px){#menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);align-items:center}#menu::before,#menu::after{content:none}h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.pod.ok{animation:none}}
