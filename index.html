@@ -63,6 +63,7 @@ h1,h2{margin:0;font-weight:800;line-height:.88;color:#fff;font-size:clamp(46px,m
 #run{position:fixed;right:max(20px,var(--r));bottom:max(26px,calc(var(--b) + 12px));width:88px;height:88px;border-radius:50%;background:#ffd23cc0;border:4px solid #ffffffd0;display:grid;place-items:center;touch-action:none}
 #run svg{width:52px;height:52px;pointer-events:none}#run.dn{transform:translateY(5px) scale(.94);box-shadow:none;background:#ff9a24}
 #probe{position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+.rot #gir{background:var(--sun)}
 #kil:empty{display:none}
 #card .mst{font-size:15px;line-height:1.25;max-width:240px;margin:auto}
 #mis{position:fixed;left:max(16px,var(--l));top:calc(max(12px,var(--t)) + 54px);height:38px;border-radius:19px;background:#ffffffc8;display:flex;align-items:center;gap:5px;padding:0 13px 0 5px;pointer-events:none;font-size:17px;white-space:nowrap}#mis canvas{width:32px;height:32px}#mis span{display:none}#mis.ab span{display:inline}
@@ -125,6 +126,7 @@ const ARENA=['Arena azul','Gramado','Praia','Neve','Espaço','Floresta','Fundo d
 /* ---------- progresso ---------- */
 let sv={est:0,mis:null,sala:'',lv:0,best:0,col:6,nome:'',hat:0,snd:true};
 try{Object.assign(sv,JSON.parse(localStorage.getItem('cobrinha')||'{}'))}catch(e){}
+sv.gir=false; // sempre abre em pé; o botão de girar vale só até fechar
 const save=()=>{try{localStorage.setItem('cobrinha',JSON.stringify(sv))}catch(e){}};
 
 /* ---------- desenho ---------- */
@@ -425,7 +427,7 @@ function prize(){while(sv.best<5&&eaten>=MARK[sv.best]){sv.best++;sv.hat=sv.best
 /* ---------- cena ---------- */
 function size(){dpr=Math.min(2,devicePixelRatio||1);{const W=innerWidth,H=Math.max(innerHeight,Math.min($('probe').offsetHeight,innerHeight+160)),R=$('root'),D=document.documentElement,tall=H>W;rot=tall&&sv.gir;
  vw=rot?H:W;vh=rot?W:H;R.style.cssText=rot?`width:${H}px;height:${W}px;transform-origin:0 0;transform:translateX(${W}px) rotate(90deg)`:`height:${H}px`;D.style.setProperty('--x',H-innerHeight+'px');
- D.style.setProperty('--vw',vw/100+'px');D.style.setProperty('--vh',vh/100+'px');D.classList.toggle('rot',rot);D.classList.toggle('pt',vh>vw&&vw<=700);D.classList.toggle('ls',vw>vh&&vh<=600);
+ D.style.setProperty('--vw',vw/100+'px');D.style.setProperty('--vh',vh/100+'px');D.classList.toggle('rot',rot);$('gir').setAttribute('aria-label',rot?'Voltar para em pé':'Girar o jogo');D.classList.toggle('pt',vh>vw&&vw<=700);D.classList.toggle('ls',vw>vh&&vh<=600);
  $('gir').hidden=!tall||st=='play'||!matchMedia('(pointer:coarse)').matches}aim=null;cv.width=vw*dpr;cv.height=vh*dpr;const pb=getComputedStyle($('hud'));sr=parseFloat(pb.paddingRight)||16;sl=parseFloat(pb.paddingLeft)||16;st0=Math.max(0,(parseFloat(pb.paddingTop)||12)-12);Z=Math.max(.75,Math.min(vw,vh)/430)}
 function ground(){if(w.deco=='hex'){const a=60,H=104,o=document.createElement('canvas');o.width=a*6;o.height=H*3;const c=o.getContext('2d');c.fillStyle=w.bg;c.fillRect(0,0,o.width,o.height);const sh=['#8edbe0','#86d4e0','#9ae3e4','#7fd0dc'];
   for(let q=0;q<5;q++)for(let k=-1;k<4;k++){const x=q*90,y=k*H+(q%2?H/2:0);c.beginPath();for(let e=0;e<6;e++)c.lineTo(x+Math.cos(e*T/6)*(a-3),y+Math.sin(e*T/6)*(H/2-2.6)/.866);c.closePath();c.fillStyle=sh[((q%4)*2+(k+3)%3)%4];c.fill();c.lineWidth=2;c.strokeStyle='#ffffff30';c.stroke()}
